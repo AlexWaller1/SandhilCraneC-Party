@@ -56,6 +56,49 @@ int main () {
 
     // 9
     std::cout << crash_vector.size() << std::endl;
+    // Crash Bandicoot
+    std::cout << crash_vector[0] << std::endl;
+    // Neo Cortex
+    std::cout << crash_vector[1] << std::endl;
+    // Dingodile
+    std::cout << crash_vector[2] << std::endl;
+    // Coco Bandicoot
+    std::cout << crash_vector[3] << std::endl;
+    // N. Trance
+    std::cout << crash_vector[crash_vector.size() - 1] << std::endl;
+
+    crash_vector.push_back("Earthworm Jim");
+
+    // Earthworm Jim
+    std::cout << crash_vector[crash_vector.size() - 1] << std::endl;
+
+    std::string earthworm_jim = "Earthworm Jim";
+
+    std::string *earthworm_pointer = &earthworm_jim;
+
+    // Earthworm Jim
+    std::cout << earthworm_jim << std::endl;
+    // 0x16ba52490
+    std::cout << earthworm_pointer << std::endl;
+
+    *earthworm_pointer = "Earthworm Jim!";
+    
+    // Earthworm Jim!
+    std::cout << earthworm_jim << std::endl;
+
+    std::string spider_man = "Peter Parker";
+    
+    std::string *spider_clone = &spider_man;
+
+    // Peter Parker
+    std::cout << spider_man << std::endl;
+    // 0x16b056470
+    std::cout << spider_clone << std::endl;
+
+    *spider_clone = "Ben Reilly";
+
+    // Ben Reilly
+    std::cout << spider_man << std::endl;
 
     return 37;
 }
