@@ -420,6 +420,10 @@ int main()
     std::cout << coco_bandicoot_node->prev->id << std::endl;
     // Neo Cortex
     std::cout << coco_bandicoot_node->prev->name << std::endl;
+    // 10
+    std::cout << dingodile_node->id << std::endl;
+    // Dingodile
+    std::cout << dingodile_node->name << std::endl;
 
     std::cout << "------------------------------------------------" << std::endl;
     std::cout << "------------------------------------------------" << std::endl;
