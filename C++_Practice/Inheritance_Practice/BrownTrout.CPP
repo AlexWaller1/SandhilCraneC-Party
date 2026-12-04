@@ -16,7 +16,8 @@ struct OneWayNode {
 
 struct TwoWayNode {
     std::string name;
-    static int counter;
+    // look more into inline
+    inline static int counter;
     int id;
     TwoWayNode *next;
     TwoWayNode *prev;
@@ -130,13 +131,43 @@ int main () {
     std::cout << &natalie_portman << std::endl;
 
     // Declared on the heap
-    TwoWayNode *sasha_calle_node = new TwoWayNode();
-    TwoWayNode *sky_ferreira_node = new TwoWayNode();
-    TwoWayNode *addie_flynn_node = new TwoWayNode();
-    TwoWayNode *noomie_rapace_node = new TwoWayNode();
-    TwoWayNode *jessica_henwick_node = new TwoWayNode();
-    TwoWayNode *maika_monroe_node = new TwoWayNode();
-    TwoWayNode *anna_sawai_node = new TwoWayNode();
+    TwoWayNode *sasha_calle_node = new TwoWayNode("Sasha Calle");
+    TwoWayNode *sky_ferreira_node = new TwoWayNode("Sky Ferreira");
+    TwoWayNode *addie_flynn_node = new TwoWayNode("Addie Flynn");
+    TwoWayNode *noomie_rapace_node = new TwoWayNode("Noomie Rapace");
+    TwoWayNode *jessica_henwick_node = new TwoWayNode("Jessica Henwick");
+    TwoWayNode *maika_monroe_node = new TwoWayNode("Maika Monroe");
+    TwoWayNode *anna_sawai_node = new TwoWayNode("Anna Sawai");
+    TwoWayNode *victoria_justice_node = new TwoWayNode("Victoria Justice");
+
+    sasha_calle_node->next = sky_ferreira_node;
+
+    sky_ferreira_node->prev = sasha_calle_node;
+    sky_ferreira_node->next = addie_flynn_node;
+
+    addie_flynn_node->prev = sky_ferreira_node;
+    addie_flynn_node->next = noomie_rapace_node;
+
+    noomie_rapace_node->prev = addie_flynn_node;
+    noomie_rapace_node->next = jessica_henwick_node;
+
+    jessica_henwick_node->prev = noomie_rapace_node;
+    jessica_henwick_node->next = maika_monroe_node;
+
+    maika_monroe_node->prev = jessica_henwick_node;
+    maika_monroe_node->next = anna_sawai_node;
+
+    anna_sawai_node->prev = maika_monroe_node;
+    anna_sawai_node->next = victoria_justice_node;
+
+    victoria_justice_node->prev = anna_sawai_node;
+
+    TwoWayNode *cool_girl_node = sasha_calle_node;
+
+    // Sasha Calle
+    std::cout << cool_girl_node->name << std::endl;
+    // Sky Ferreira
+    std::cout << cool_girl_node->next->name << std::endl;
 
 
     // deleted off of the heap to prevent a data leak
@@ -147,6 +178,7 @@ int main () {
     delete jessica_henwick_node;
     delete maika_monroe_node;
     delete anna_sawai_node;
+    delete victoria_justice_node;
 
     return 37;
 }
