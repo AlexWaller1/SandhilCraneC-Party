@@ -420,6 +420,24 @@ int main () {
 
     // Addison Rae
     std::cout << addison_rae << std::endl;
+    // 0x16cf4dcf0
+    std::cout << &addison_rae << std::endl;
+    // A
+    std::cout << addison_rae.at(0) << std::endl;
+    // Addison Rae
+    std::cout << &addison_rae.at(0) << std::endl;
+    // d
+    std::cout << addison_rae.at(1) << std::endl;
+    // ddison Rae
+    std::cout << &addison_rae.at(1) << std::endl;
+    // 11
+    std::cout << addison_rae.size() << std::endl;
+    // R
+    std::cout << addison_rae.at(8) << std::endl;
+    // Rae
+    std::cout << &addison_rae.at(8) << std::endl;
+
+    
 
     // deleted off of the heap to prevent a data leak
     delete sasha_calle_node;
