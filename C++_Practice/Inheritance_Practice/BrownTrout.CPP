@@ -405,7 +405,21 @@ int main () {
 
     // Pickerel Cola CEO
     std::cout << hammerhead_vector[hammerhead_vector.size() - 1] << std::endl;
+    // Pickerel Cola CEO
+    std::cout << hammerhead_vector_clone->at(hammerhead_vector_clone->size() - 1) << std::endl;
+    // Geometry Man
+    std::cout << hammerhead_vector_clone->at(4) << std::endl;
+    // 0x16d429d48
+    std::cout << &hammerhead_vector << std::endl;
+    // 0x16aebdd48
+    std::cout << hammerhead_vector_clone << std::endl;
+    // 0x1029d78b0
+    std::cout << &hammerhead_vector[0] << std::endl;
 
+    std::string addison_rae = {'A', 'd', 'd', 'i', 's', 'o', 'n', ' ', 'R', 'a', 'e'};
+
+    // Addison Rae
+    std::cout << addison_rae << std::endl;
 
     // deleted off of the heap to prevent a data leak
     delete sasha_calle_node;
