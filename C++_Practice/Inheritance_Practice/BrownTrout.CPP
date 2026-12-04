@@ -99,6 +99,29 @@ int main () {
 
     // Ben Reilly
     std::cout << spider_man << std::endl;
+    // 0x16b056470
+    std::cout << &spider_man << std::endl;
+    // 0x16b056470
+    std::cout << spider_clone << std::endl;
+
+    std::string natalie_portman = "Natalie Portman";
+
+    // Natalie Portman
+    std::cout << natalie_portman << std::endl;
+    // 0x16fb7e450
+    std::cout << &natalie_portman << std::endl;
+
+    TwoWayNode *sasha_calle_node = new TwoWayNode();
+    TwoWayNode *sky_ferreira_node = new TwoWayNode();
+    TwoWayNode *addie_flynn_node = new TwoWayNode();
+    TwoWayNode *noomie_rapace_node = new TwoWayNode();
+    TwoWayNode *jessica_henwick_node = new TwoWayNode();
+
+    delete sasha_calle_node;
+    delete sky_ferreira_node;
+    delete addie_flynn_node;
+    delete noomie_rapace_node;
+    delete jessica_henwick_node;
 
     return 37;
 }
