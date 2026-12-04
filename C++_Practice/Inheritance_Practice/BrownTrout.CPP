@@ -168,6 +168,93 @@ int main () {
     std::cout << cool_girl_node->name << std::endl;
     // Sky Ferreira
     std::cout << cool_girl_node->next->name << std::endl;
+    // Addie Flynn
+    std::cout << cool_girl_node->next->next->name << std::endl;
+
+    std::cout << "-------------------------------------------------" << std::endl;
+    std::cout << "-------------------------------------------------" << std::endl;
+
+    while (cool_girl_node->next != nullptr) {
+        // Sasha Calle
+        // Sky Ferreira
+        // Addie Flynn
+        // Noomie Rapace
+        // Jessica Henwick
+        // Maika Monroe
+        // Anna Sawai
+        std::cout << cool_girl_node->name << std::endl;
+        cool_girl_node = cool_girl_node->next;
+        if (cool_girl_node->next == nullptr) {
+            // Victoria Justice 
+            std::cout << cool_girl_node->name << std::endl;
+        }
+    }
+
+    std::cout << "------------------------------------------------" << std::endl;
+
+    // Victoria Justice
+    std::cout << cool_girl_node->name << std::endl;
+
+    std::cout << "------------------------------------------------" << std::endl;
+
+    while (cool_girl_node->prev != nullptr) {
+        // Victoria Justice
+        // Anna Sawai
+        // Maika Monroe
+        // Jessica Henwick
+        // Noomie Rapace
+        // Addie Flynn
+        // Sky Ferreira 
+        std::cout << cool_girl_node->name << std::endl;
+        cool_girl_node = cool_girl_node->prev;
+        if (cool_girl_node->prev == nullptr) {
+            // Sasha Calle
+            std::cout << cool_girl_node->name << std::endl;
+        }
+    }
+
+    std::cout << "----------------------------------------------" << std::endl;
+    std::cout << "----------------------------------------------" << std::endl;
+
+    // Sasha Calle
+    std::cout << cool_girl_node->name << std::endl;
+
+    std::cout << "---------------------------------" << std::endl;
+    std::cout << "---------------------------------------" << std::endl;
+
+    std::unordered_map<std::string, int> crash_bandicoot_map;
+    crash_bandicoot_map["Crash Bandicoot"] = 37;
+    crash_bandicoot_map["Spyro"] = 44;
+    crash_bandicoot_map["Neo Cortex"] = 96;
+    crash_bandicoot_map["Dingodile"] = 11;
+    crash_bandicoot_map["N. Trance"] = 58;
+    crash_bandicoot_map["Tiny Tiger"] = 62;
+
+    // 37
+    std::cout << crash_bandicoot_map["Crash Bandicoot"] << std::endl;
+    // 44
+    std::cout << crash_bandicoot_map["Spyro"] << std::endl;
+    // 58
+    std::cout << crash_bandicoot_map["N. Trance"] << std::endl;
+    // 1 (true)
+    std::cout << crash_bandicoot_map.contains("Crash Bandicoot") << std::endl;
+    // 0 (false)
+    std::cout << crash_bandicoot_map.contains("Earthworm Jim") << std::endl;
+
+    std::unordered_map<std::string, int> banjo_kazooie_map;
+    banjo_kazooie_map["Banjo"] = 101;
+    banjo_kazooie_map["Kazooie"] = 102;
+
+    crash_bandicoot_map.merge(banjo_kazooie_map);
+
+    // 1 (true)
+    std::cout << crash_bandicoot_map.contains("Banjo") << std::endl;
+    // 1 (true)
+    std::cout << crash_bandicoot_map.contains("Kazooie") << std::endl;
+    // 101
+    std::cout << crash_bandicoot_map["Banjo"] << std::endl;
+    // 102
+    std::cout << crash_bandicoot_map["Kazooie"] << std::endl;
 
 
     // deleted off of the heap to prevent a data leak
