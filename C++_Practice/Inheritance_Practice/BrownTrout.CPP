@@ -256,6 +256,26 @@ int main () {
     // 102
     std::cout << crash_bandicoot_map["Kazooie"] << std::endl;
 
+    std::cout << "-----------------------------------------------" << std::endl;
+    std::cout << "-----------------------------------------------" << std::endl;
+
+    std::string banjo = "Banjo";
+    std::string kazooie = "Kazooie";
+    std::string ratchet = "Ratchet";
+    std::string clank = "Clank";
+    std::string rayman = "Rayman";
+    std::string glover = "Glover";
+    std::string viewtiful_joe = "Viewtiful Joe";
+    std::string starfox = "Star Fox";
+    std::string falco = "Falco";
+
+    // Banjo-Kazooie
+    std::cout << banjo << "-" << kazooie << std::endl;
+    // Ratchet & Clank
+    std::cout << ratchet << " & " << clank << std::endl;
+    // Star Fox & Falco
+    std::cout << starfox << " & " << falco << std::endl;
+
 
     // deleted off of the heap to prevent a data leak
     delete sasha_calle_node;
