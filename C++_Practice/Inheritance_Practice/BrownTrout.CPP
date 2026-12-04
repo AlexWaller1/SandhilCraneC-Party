@@ -16,8 +16,26 @@ struct OneWayNode {
 
 struct TwoWayNode {
     std::string name;
+    static int counter;
+    int id;
     TwoWayNode *next;
     TwoWayNode *prev;
+    TwoWayNode() : name("no current name"), next(nullptr), prev(nullptr) {
+        counter++;
+        this->id = counter;
+    };
+    TwoWayNode(std::string name) : name(name), next(nullptr), prev(nullptr) {
+        counter++;
+        this->id = counter;
+    };
+    TwoWayNode(std::string name, TwoWayNode *next) : name(name), next(next), prev(nullptr) {
+        counter++;
+        this->id = counter;
+    };
+    TwoWayNode(std::string name, TwoWayNode *next, TwoWayNode *prev) : name(name), next(next), prev(prev) {
+        counter++;
+        this->id = counter;
+    };
 };
 
 int main () {
@@ -111,17 +129,24 @@ int main () {
     // 0x16fb7e450
     std::cout << &natalie_portman << std::endl;
 
+    // Declared on the heap
     TwoWayNode *sasha_calle_node = new TwoWayNode();
     TwoWayNode *sky_ferreira_node = new TwoWayNode();
     TwoWayNode *addie_flynn_node = new TwoWayNode();
     TwoWayNode *noomie_rapace_node = new TwoWayNode();
     TwoWayNode *jessica_henwick_node = new TwoWayNode();
+    TwoWayNode *maika_monroe_node = new TwoWayNode();
+    TwoWayNode *anna_sawai_node = new TwoWayNode();
 
+
+    // deleted off of the heap to prevent a data leak
     delete sasha_calle_node;
     delete sky_ferreira_node;
     delete addie_flynn_node;
     delete noomie_rapace_node;
     delete jessica_henwick_node;
+    delete maika_monroe_node;
+    delete anna_sawai_node;
 
     return 37;
 }
