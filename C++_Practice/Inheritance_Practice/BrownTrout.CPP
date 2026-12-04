@@ -276,6 +276,136 @@ int main () {
     // Star Fox & Falco
     std::cout << starfox << " & " << falco << std::endl;
 
+    std::vector<std::string> video_game_vector = {
+        banjo,
+        kazooie,
+        ratchet,
+        clank,
+        rayman,
+        glover,
+        viewtiful_joe,
+        starfox,
+        falco,
+    };
+
+    // 9
+    std::cout << video_game_vector.size() << std::endl;
+    // Kazooie
+    std::cout << video_game_vector.at(1) << std::endl;
+    // 9
+    std::cout << video_game_vector.capacity() << std::endl;
+
+    std::cout << "----------------------------------" << std::endl;
+
+    TwoWayNode *banjo_node = new TwoWayNode(banjo);
+    TwoWayNode *kazooie_node = new TwoWayNode(kazooie);
+    TwoWayNode *ratchet_node = new TwoWayNode(ratchet);
+    TwoWayNode *clank_node = new TwoWayNode(clank);
+
+    banjo_node->next = kazooie_node;
+
+    kazooie_node->prev = banjo_node;
+    kazooie_node->next = ratchet_node;
+
+    ratchet_node->prev = kazooie_node;
+    ratchet_node->next = clank_node;
+
+    clank_node->prev = ratchet_node;
+
+    TwoWayNode *head_video_game_node = banjo_node;
+
+    while (head_video_game_node->next != nullptr) {
+        // Banjo
+        // Kazooie
+        // Ratchet
+        std::cout << head_video_game_node->name << std::endl;
+        head_video_game_node = head_video_game_node->next;
+        if (head_video_game_node->next == nullptr) {
+            // Clank
+            std::cout << head_video_game_node->name << std::endl;
+        }
+    }
+
+    std::cout << "-------------------------------------------" << std::endl;
+    // 9
+    std::cout << banjo_node->id << std::endl;
+    // 10
+    std::cout << kazooie_node->id << std::endl;
+    // 11
+    std::cout << ratchet_node->id << std::endl;
+    // 12
+    std::cout << clank_node->id << std::endl;
+    // 0x10499b620
+    std::cout << head_video_game_node << std::endl;
+    // Clank
+    std::cout << head_video_game_node->name << std::endl;
+
+    std::cout << "---------------------------------------------" << std::endl;
+    std::cout << "---------------------------------------------" << std::endl;
+
+    while (head_video_game_node->prev != nullptr) {
+        // Clank
+        // Kazooie
+        // Banjo
+        std::cout << head_video_game_node->name << std::endl;
+        head_video_game_node = head_video_game_node->prev;
+        if (head_video_game_node->prev == nullptr) {
+            // Banjo
+            std::cout << head_video_game_node->name << std::endl;
+        }
+    }
+
+    std::cout << "-----------------------------------------" << std::endl;
+    // Banjo
+    std::cout << head_video_game_node->name << std::endl;
+
+    std::cout << "-----------------------------------------" << std::endl;
+
+    std::vector<std::string> robo_vector = {
+        "Hank-44",
+        "Warren-21",
+        "Mellon-Tech",
+        "Eggplant-Head",
+    };
+
+    std::vector<std::string> robo_vector_clone = robo_vector;
+    // Vector
+    std::cout << robo_vector_clone[2] << std::endl;
+    // 0x16f771e20
+    std::cout << &robo_vector << std::endl;
+    // 0x16f771df0
+    std::cout << &robo_vector_clone << std::endl;
+
+    robo_vector_clone.push_back("Bender");
+
+   // Eggplant-Head
+    std::cout << robo_vector[robo_vector.size() - 1] << std::endl;
+    // Bender
+    std::cout << robo_vector_clone[robo_vector_clone.size() - 1] << std::endl;
+
+    std::cout << "-----------------------------------------------------" << std::endl;
+    std::cout << "-----------------------------------------------------" << std::endl;
+
+    std::vector<std::string> hammerhead_vector = {
+        "Hammerhead",
+        "Taylor",
+        "Wibaux",
+        "Harvey",
+        "Geometry Man"
+    };
+
+    std::vector<std::string> *hammerhead_vector_clone = &hammerhead_vector;
+
+    // Hammerhead
+    std::cout << hammerhead_vector_clone->at(0) << std::endl;
+    // Hammerhead
+    std::cout << hammerhead_vector.at(0) << std::endl;
+
+    hammerhead_vector_clone->push_back("Pickerel Cola CEO");
+
+    // Pickerel Cola CEO
+    std::cout << hammerhead_vector[hammerhead_vector.size() - 1] << std::endl;
+
 
     // deleted off of the heap to prevent a data leak
     delete sasha_calle_node;
@@ -286,6 +416,12 @@ int main () {
     delete maika_monroe_node;
     delete anna_sawai_node;
     delete victoria_justice_node;
+
+    // deleted off of the heap to prevent a data leak
+    delete banjo_node;
+    delete kazooie_node;
+    delete ratchet_node;
+    delete clank_node;
 
     return 37;
 }
