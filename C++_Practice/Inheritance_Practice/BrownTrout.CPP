@@ -494,7 +494,7 @@ int main () {
     kiki_palmer_node->next = alicia_vikander_node;
 
     alicia_vikander_node->prev = kiki_palmer_node;
-    kiki_palmer_node->next = addison_rae_node;
+    alicia_vikander_node->next = addison_rae_node;
 
     addison_rae_node->prev = kiki_palmer_node;
 
@@ -513,6 +513,7 @@ int main () {
         // Madelaine Petsch
         // Lainey Wilson
         // Kiki Palmer
+        // Alicia Vikander
         std::cout << cool_girl_node_2->name << std::endl;
         cool_girl_node_2 = cool_girl_node_2->next;
         if (cool_girl_node_2->next == nullptr) {
@@ -520,6 +521,13 @@ int main () {
             std::cout << cool_girl_node_2->name << std::endl;
         }
     }
+
+    std::cout << "-----------------------------------------------------" << std::endl;
+
+    std::string milly_alcock = { 'M', 'i', 'l', 'l', 'y', ' ', 'A', 'l', 'c', 'o', 'c', 'k' };
+
+   // Milly Alcock 
+    std::cout << milly_alcock << std::endl;
 
     // deleted off of the heap to prevent a data leak
     delete sasha_calle_node;
@@ -536,6 +544,15 @@ int main () {
     delete kazooie_node;
     delete ratchet_node;
     delete clank_node;
+
+    // deleted off of the heap to prevent a data leak
+    delete camila_mendes_node;
+    delete lili_reinhart_node;
+    delete madelaine_petsch_node;
+    delete lainey_wilson_node;
+    delete kiki_palmer_node;
+    delete alicia_vikander_node;
+    delete addison_rae_node;
 
     return 37;
 }
