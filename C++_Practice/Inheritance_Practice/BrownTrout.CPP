@@ -437,7 +437,89 @@ int main () {
     // Rae
     std::cout << &addison_rae.at(8) << std::endl;
 
+    char s_1 = 'S';
+    char k_1 = 'k';
+    char y_1 = 'y';
+    char space_1 = ' ';
+    char f_1 = 'F';
+    char e_1 = 'e';
+    char r_1 = 'r';
+    char r_2 = 'r';
+    char e_2 = 'e';
+    char i_1 = 'i';
+    char r_3 = 'r';
+    char a_1 = 'a';
+
+    std::string sky_ferreira_str = { s_1, k_1, y_1, space_1, f_1, e_1, r_1, r_2, e_2, i_1, r_3, a_1 };
+
+    // Sky Ferreira 
+    std::cout << sky_ferreira_str << std::endl;
+    // 22
+    std::cout << sky_ferreira_str.capacity() << std::endl;
+
+    std::string *sky_ferreira_ptr = &sky_ferreira_str;
+
+    *sky_ferreira_ptr = "Sky Ferreira. Night Time, My Time.";
+
+    // Sky Ferreira. Night Time, My Time.
+    std::cout << sky_ferreira_str << std::endl;
+
+    std::string camila_mendes = "Camila Mendes";
+    std::string lili_reinhart = "Lili Reinhart";
+    std::string madelaine_petsch = "Madelaine Petsch";
+    std::string lainey_wilson = "Lainey Wilson";
+    std::string kiki_palmer = "Kiki Palmer";
+    std::string alicia_vikander = "Alicia Vikaner";
     
+    TwoWayNode *camila_mendes_node = new TwoWayNode(camila_mendes);
+    TwoWayNode *lili_reinhart_node = new TwoWayNode(lili_reinhart);
+    TwoWayNode *madelaine_petsch_node = new TwoWayNode(madelaine_petsch);
+    TwoWayNode *lainey_wilson_node = new TwoWayNode(lainey_wilson);
+    TwoWayNode *kiki_palmer_node = new TwoWayNode(kiki_palmer);
+    TwoWayNode *alicia_vikander_node = new TwoWayNode(alicia_vikander);
+    TwoWayNode *addison_rae_node = new TwoWayNode(addison_rae);
+
+    camila_mendes_node->next = lili_reinhart_node;
+
+    lili_reinhart_node->prev = camila_mendes_node;
+    lili_reinhart_node->next = madelaine_petsch_node;
+
+    madelaine_petsch_node->prev = lili_reinhart_node;
+    madelaine_petsch_node->next = lainey_wilson_node;
+
+    lainey_wilson_node->prev = madelaine_petsch_node;
+    lainey_wilson_node->next = kiki_palmer_node;
+
+    kiki_palmer_node->prev = lainey_wilson_node;
+    kiki_palmer_node->next = alicia_vikander_node;
+
+    alicia_vikander_node->prev = kiki_palmer_node;
+    kiki_palmer_node->next = addison_rae_node;
+
+    addison_rae_node->prev = kiki_palmer_node;
+
+    TwoWayNode *cool_girl_node_2 = camila_mendes_node;
+
+    // Camila Mendes
+    std::cout << cool_girl_node_2->name << std::endl;
+    // 14
+    std::cout << cool_girl_node_2->next->id << std::endl;
+
+    std::cout << "-----------------------------------------" << std::endl;
+
+    while (cool_girl_node_2->next != nullptr) {
+        // Camila Mendes
+        // Lili Reinhart
+        // Madelaine Petsch
+        // Lainey Wilson
+        // Kiki Palmer
+        std::cout << cool_girl_node_2->name << std::endl;
+        cool_girl_node_2 = cool_girl_node_2->next;
+        if (cool_girl_node_2->next == nullptr) {
+            // Addison Rae
+            std::cout << cool_girl_node_2->name << std::endl;
+        }
+    }
 
     // deleted off of the heap to prevent a data leak
     delete sasha_calle_node;
