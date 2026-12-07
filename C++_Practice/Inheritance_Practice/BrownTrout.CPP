@@ -529,6 +529,29 @@ int main () {
    // Milly Alcock 
     std::cout << milly_alcock << std::endl;
 
+    std::string madison_beer = "Madison Beer";
+
+    // Madison Beer
+    std::cout << madison_beer << std::endl;
+
+    std::string *madison_beer_ptr = &madison_beer;
+
+    // 0x16fa8da28
+    std::cout << madison_beer_ptr << std::endl;
+
+    *madison_beer_ptr = "Madison Beer's best song is Fools";
+
+    // Madison Beer's best song is Fools
+    std::cout << madison_beer << std::endl;
+
+    *madison_beer_ptr = "Madison Beer";
+
+    // Madison Beer
+    std::cout << madison_beer << std::endl;
+
+    std::cout << "----------------------------------------------------------------" << std::endl;
+    std::cout << "----------------------------------------------------------------" << std::endl;
+
     // deleted off of the heap to prevent a data leak
     delete sasha_calle_node;
     delete sky_ferreira_node;
