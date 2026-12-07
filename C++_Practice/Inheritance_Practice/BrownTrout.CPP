@@ -469,7 +469,7 @@ int main () {
     std::string madelaine_petsch = "Madelaine Petsch";
     std::string lainey_wilson = "Lainey Wilson";
     std::string kiki_palmer = "Kiki Palmer";
-    std::string alicia_vikander = "Alicia Vikaner";
+    std::string alicia_vikander = "Alicia Vikander";
     
     TwoWayNode *camila_mendes_node = new TwoWayNode(camila_mendes);
     TwoWayNode *lili_reinhart_node = new TwoWayNode(lili_reinhart);
@@ -551,6 +551,35 @@ int main () {
 
     std::cout << "----------------------------------------------------------------" << std::endl;
     std::cout << "----------------------------------------------------------------" << std::endl;
+
+    std::unordered_map<std::string, TwoWayNode> cool_girl_map;
+
+    cool_girl_map["Sasha Calle"] = *sasha_calle_node;
+    cool_girl_map["Sky Ferreira"] = *sky_ferreira_node;
+    cool_girl_map["Addie Flynn"] = *addie_flynn_node;
+    cool_girl_map["Noomie Rapace"] = *noomie_rapace_node;
+    cool_girl_map["Jessica Henwick"] = *jessica_henwick_node;
+    cool_girl_map["Maika Monroe"] = *maika_monroe_node;
+    cool_girl_map["Anna Sawai"] = *anna_sawai_node;
+    cool_girl_map["Victoria Justice"] = *victoria_justice_node;
+
+    // Sasha Calle
+    std::cout << cool_girl_map["Sasha Calle"].name << std::endl;
+    // Sky Ferreira
+    std::cout << cool_girl_map["Sky Ferreira"].name << std::endl;
+
+    std::unordered_map<std::string, TwoWayNode*> cool_girl_map_2;
+
+    cool_girl_map_2["Alicia Vikander"] = alicia_vikander_node;
+    cool_girl_map_2["Camila Mendes"] = camila_mendes_node;
+    cool_girl_map_2["Addison Rae"] = addison_rae_node;
+
+    // Alicia Vikander
+    std::cout << cool_girl_map_2["Alicia Vikander"]->name << std::endl;
+    // Camila Mendes
+    std::cout << cool_girl_map_2["Camila Mendes"]->name << std::endl;
+    // Addison Rae
+    std::cout << cool_girl_map_2["Addison Rae"]->name << std::endl;
 
     // deleted off of the heap to prevent a data leak
     delete sasha_calle_node;
