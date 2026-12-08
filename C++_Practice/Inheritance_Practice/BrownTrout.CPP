@@ -645,7 +645,10 @@ int main () {
     tara_peterson_node->next = tabitha_peterson_node;
 
     tabitha_peterson_node->prev = tara_peterson_node;
+    
+    TwoWayNode *usa_womens_curling_team = taylor_anderson_heide_node;
 
+    
     // deleted off of the heap to prevent a data leak
     delete sasha_calle_node;
     delete sky_ferreira_node;
@@ -670,6 +673,13 @@ int main () {
     delete kiki_palmer_node;
     delete alicia_vikander_node;
     delete addison_rae_node;
+
+    // deleted off of the heap to prevent a data leak
+    delete taylor_anderson_heide_node;
+    delete cory_thiesse_node;
+    delete tara_peterson_node;
+    delete tabitha_peterson_node;
+    delete usa_womens_curling_team;
 
     return 37;
 }
