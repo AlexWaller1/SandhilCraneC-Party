@@ -647,6 +647,30 @@ int main () {
     tabitha_peterson_node->prev = tara_peterson_node;
     
     TwoWayNode *usa_womens_curling_team = taylor_anderson_heide_node;
+    
+    // 28
+    std::cout << usa_womens_curling_team->id << std::endl;
+
+    // Taylor Anderson-Heide
+    std::cout << usa_womens_curling_team->name << std::endl;
+
+    // 29
+    std::cout << usa_womens_curling_team->next->id << std::endl;
+
+    // Cory Thiesse
+    std::cout << usa_womens_curling_team->next->name << std::endl;
+
+    // 30
+    std::cout << usa_womens_curling_team->next->next->id << std::endl;
+
+    // Tara Peterson
+    std::cout << usa_womens_curling_team->next->next->name << std::endl;
+
+    // 31
+    std::cout << usa_womens_curling_team->next->next->next->id << std::endl;
+
+    // Tabitha Peterson
+    std::cout << usa_womens_curling_team->next->next->next->name << std::endl;
 
     
     // deleted off of the heap to prevent a data leak
@@ -679,7 +703,6 @@ int main () {
     delete cory_thiesse_node;
     delete tara_peterson_node;
     delete tabitha_peterson_node;
-    delete usa_womens_curling_team;
 
     return 37;
 }
