@@ -581,6 +581,71 @@ int main () {
     // Addison Rae
     std::cout << cool_girl_map_2["Addison Rae"]->name << std::endl;
 
+    std::cout << "-----------------------------------------------" << std::endl;
+
+    std::set<int> nums_set = { 1, 2, 3, 4, 5 };
+
+    // 1 (true)
+    std::cout << nums_set.contains(1) << std::endl;
+    // 0 (false)
+    std::cout << nums_set.contains(10) << std::endl;
+
+    std::cout << "---------------------------------------------" << std::endl;
+
+    // 0x105375b20
+    std::cout << sky_ferreira_node << std::endl;
+    // Sky Ferreira
+    std::cout << sky_ferreira_node->name << std::endl;
+    // 0x105375b20
+    std::cout << &sky_ferreira_node->name << std::endl;
+
+    std::vector<TwoWayNode*> cool_girl_node_vector = {
+        sasha_calle_node,
+        sky_ferreira_node,
+        addie_flynn_node,
+        noomie_rapace_node,
+        jessica_henwick_node,
+        maika_monroe_node,
+        anna_sawai_node,
+        victoria_justice_node,
+    };
+
+    // Sasha Calle
+    std::cout << cool_girl_node_vector[0]->name << std::endl;
+    // Sky Ferreira
+    std::cout << cool_girl_node_vector[1]->name << std::endl;
+    // Sky Ferreira
+    std::cout << cool_girl_node_vector[0]->next->name << std::endl;
+    // 0x10569dc20
+    std::cout << cool_girl_node_vector[cool_girl_node_vector.size() - 1] << std::endl;
+
+    std::string madelyn_cline = "Madelyn Cline";
+
+    // Madelyn Cline
+    std::cout << madelyn_cline << std::endl;
+
+    std::cout << "-----------------------------------------" << std::endl;
+
+    std::string taylor_anderson_heide = "Taylor Anderson-Heide";
+    std::string cory_thiesse = "Cory Thiesse";
+    std::string tara_peterson = "Tara Peterson";
+    std::string tabitha_peterson = "Tabitha Peterson";
+    
+    TwoWayNode *taylor_anderson_heide_node = new TwoWayNode(taylor_anderson_heide);
+    TwoWayNode *cory_thiesse_node = new TwoWayNode(cory_thiesse);
+    TwoWayNode *tara_peterson_node = new TwoWayNode(tara_peterson);
+    TwoWayNode *tabitha_peterson_node = new TwoWayNode(tabitha_peterson);
+
+    taylor_anderson_heide_node->next = cory_thiesse_node;
+
+    cory_thiesse_node->prev = taylor_anderson_heide_node;
+    cory_thiesse_node->next = tara_peterson_node;
+
+    tara_peterson_node->prev = cory_thiesse_node;
+    tara_peterson_node->next = tabitha_peterson_node;
+
+    tabitha_peterson_node->prev = tara_peterson_node;
+
     // deleted off of the heap to prevent a data leak
     delete sasha_calle_node;
     delete sky_ferreira_node;
