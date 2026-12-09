@@ -857,6 +857,34 @@ int main () {
     TwoWayNode *n_trance_node = new TwoWayNode("N. Trance");
     TwoWayNode *spyro_node = new TwoWayNode("Spyro");
 
+    crash_bandicoot_node->next = neo_cortex_node;
+
+    neo_cortex_node->prev = crash_bandicoot_node;
+    neo_cortex_node->next = coco_bandicoot_node;
+
+    coco_bandicoot_node->prev = neo_cortex_node;
+    coco_bandicoot_node->next = tiny_tiger_node;
+
+    tiny_tiger_node->prev = coco_bandicoot_node;
+    tiny_tiger_node->next = dingodile_node;
+
+    dingodile_node->prev = tiny_tiger_node;
+    dingodile_node->next = n_ginn_node;
+
+    n_ginn_node->prev = dingodile_node;
+    n_ginn_node->next = ripper_roo_node;
+
+    ripper_roo_node->prev = n_ginn_node;
+    ripper_roo_node->next = crunch_bandicoot_node;
+
+    crunch_bandicoot_node->prev = ripper_roo_node;
+    crunch_bandicoot_node->next = n_trance_node;
+
+    n_trance_node->prev = crunch_bandicoot_node;
+    n_trance_node->next = spyro_node;
+
+    spyro_node->next = n_trance_node;
+
     // deleted off of the heap to prevent a memory leak
     delete sasha_calle_node;
     delete sky_ferreira_node;
