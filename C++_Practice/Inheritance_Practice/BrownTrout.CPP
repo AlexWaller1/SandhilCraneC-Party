@@ -731,7 +731,59 @@ int main () {
 
     std::cout << "--------------------------------------------------------" << std::endl;
 
+    // 5
+    // 4
+    // 3
+    // 2
+    // 1
     printNumRecursion(5);
+
+    std::cout << "---------------------------------------------------------" << std::endl;
+
+    int num_1 = 18 % 10;
+
+    // 8
+    std::cout << num_1 << std::endl;
+
+    int num_2 = 18 / 10;
+
+    // 1
+    std::cout << num_2 << std::endl;
+
+    int num_3 = 798;
+
+    int num_4 = 654;
+
+    // 1452
+    std::cout << num_3 + num_4 << std::endl;
+
+    // 1353
+    std::cout << 897 + 456 << std::endl;
+
+    OneWayNode *c_1 = new OneWayNode();
+    OneWayNode *c_2 = new OneWayNode();
+    OneWayNode *c_3 = new OneWayNode();
+
+    OneWayNode *d_1 = new OneWayNode();
+    OneWayNode *d_2 = new OneWayNode();
+    OneWayNode *d_3 = new OneWayNode();
+
+    c_1->val = 8;
+    c_1->next = c_2;
+
+    c_2->val = 9;
+    c_2->next = c_3;
+
+    c_3->val = 7;
+
+    d_1->val = 4;
+    d_1->next = d_2;
+
+    d_2->val = 5;
+    d_2->next = d_3;
+
+    d_3->val = 6;
+
 
     
     // deleted off of the heap to prevent a data leak
