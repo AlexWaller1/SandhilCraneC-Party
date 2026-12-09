@@ -906,6 +906,59 @@ int main () {
 
     std::cout << "------------------------------------------------------" << std::endl;
 
+    // 32
+    std::cout << crash_bandicoot_node->id << std::endl;
+    // 33
+    std::cout << neo_cortex_node->id << std::endl;
+    // 34
+    std::cout << coco_bandicoot_node->id << std::endl;
+    // 35
+    std::cout << tiny_tiger_node->id << std::endl;
+    // 36
+    std::cout << dingodile_node->id << std::endl;
+    // 37
+    std::cout << n_ginn_node->id << std::endl;
+
+    std::cout << "---------------------------------------------------------" << std::endl;
+
+    std::vector<std::string> cool_girl_str_vector = {
+        sasha_calle_node->name,
+        sky_ferreira_node->name,
+        addie_flynn_node->name,
+        addison_rae_node->name,
+        victoria_justice_node->name,
+        jessica_henwick_node->name,
+    };
+
+    for (int i_9 = 0; i_9 < cool_girl_str_vector.size(); i_9++) {
+        // Sasha Calle
+        // Sky Ferreira
+        // Addie Flynn
+        // Addison Rae
+        // Victoria Justice
+        // Jessica Henwick
+        std::cout << cool_girl_str_vector[i_9] << std::endl;
+    }
+
+    // 6
+    std::cout << cool_girl_str_vector.size() << std::endl;
+    // 6
+    std::cout << cool_girl_str_vector.capacity() << std::endl;
+    // 7
+    std::cout << 7 << std::endl;
+
+    std::unordered_map<int, std::string> cool_girl_map_3;
+    cool_girl_map_3[sasha_calle_node->id] = sasha_calle_node->name;
+    cool_girl_map_3[sky_ferreira_node->id] = sky_ferreira_node->name;
+    cool_girl_map_3[addie_flynn_node->id] = addie_flynn_node->name;
+    cool_girl_map_3[maika_monroe_node->id] = maika_monroe_node->name;
+    cool_girl_map_3[anna_sawai_node->id] = anna_sawai_node->name;
+
+    // Sasha Calle
+    std::cout << cool_girl_map_3.at(sasha_calle_node->id) << std::endl;
+    // Maika Monroe
+    std::cout << cool_girl_map_3.at(maika_monroe_node->id) << std::endl;
+
     // deleted off of the heap to prevent a memory leak
     delete sasha_calle_node;
     delete sky_ferreira_node;
