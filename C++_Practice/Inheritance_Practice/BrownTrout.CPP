@@ -39,6 +39,15 @@ struct TwoWayNode {
     };
 };
 
+void printNumRecursion(int num) {
+    if (num <= 0) {
+        return;
+    }
+
+    std::cout << num << std::endl;
+    printNumRecursion(num - 1);
+};
+
 int main () {
 
     std::string crash_bandicoot = "Crash Bandicoot";
@@ -671,6 +680,58 @@ int main () {
 
     // Tabitha Peterson
     std::cout << usa_womens_curling_team->next->next->next->name << std::endl;
+
+    std::cout << "------------------------------------------------" << std::endl;
+    std::cout << "------------------------------------------------" << std::endl;
+
+    while (usa_womens_curling_team->next != nullptr) {
+        // Taylor Anderson-Heide
+        // Cory Thiesse
+        // Tara Peterson
+        std::cout << usa_womens_curling_team->name << std::endl;
+        usa_womens_curling_team = usa_womens_curling_team->next;
+
+        if (usa_womens_curling_team->next == nullptr) {
+            // Tabitha Peterson
+            std::cout << usa_womens_curling_team->name << std::endl;
+        }
+    }
+
+    std::cout << "------------------------------------------------------" << std::endl;
+    std::cout << "------------------------------------------------------" << std::endl;
+
+    // 31
+    std::cout << usa_womens_curling_team->id << std::endl;
+
+    // Tabitha Peterson
+    std::cout << usa_womens_curling_team->name << std::endl;
+
+    std::cout << "------------------------------------------------------" << std::endl;
+    std::cout << "------------------------------------------------------" << std::endl;
+
+    while (usa_womens_curling_team->prev != nullptr) {
+        // Tabitha Peterson
+        // Tara Peterson
+        // Cory Thiesse
+        std::cout << usa_womens_curling_team->name << std::endl;
+        usa_womens_curling_team = usa_womens_curling_team->prev;
+        if (usa_womens_curling_team->prev == nullptr) {
+            // Taylor Anderson-Heide
+            std::cout << usa_womens_curling_team->name << std::endl;
+        }
+    }
+
+    std::cout << "--------------------------------------------------------" << std::endl;
+
+    // 28
+    std::cout << usa_womens_curling_team->id << std::endl;
+
+    // Taylor Anderson-Heide
+    std::cout << usa_womens_curling_team->name << std::endl;
+
+    std::cout << "--------------------------------------------------------" << std::endl;
+
+    printNumRecursion(5);
 
     
     // deleted off of the heap to prevent a data leak
