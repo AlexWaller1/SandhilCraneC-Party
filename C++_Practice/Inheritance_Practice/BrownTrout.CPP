@@ -883,7 +883,28 @@ int main () {
     n_trance_node->prev = crunch_bandicoot_node;
     n_trance_node->next = spyro_node;
 
-    spyro_node->next = n_trance_node;
+    spyro_node->prev = n_trance_node;
+
+    TwoWayNode *crash_nitro_cart_linked_list = crash_bandicoot_node;
+
+    std::cout << "------------------------------------------------------" << std::endl;
+
+    while (crash_nitro_cart_linked_list != nullptr) {
+        // Crash Bandicoot
+        // Neo Cortex
+        // Coco Bandicoot
+        // Tiny Tiger
+        // Dingodile
+        // N. Ginn
+        // Ripper Roo
+        // Crunch Bandicoot
+        // N. Trance
+        // Spyro
+        std::cout << crash_nitro_cart_linked_list->name << std::endl;
+        crash_nitro_cart_linked_list = crash_nitro_cart_linked_list->next;
+    }
+
+    std::cout << "------------------------------------------------------" << std::endl;
 
     // deleted off of the heap to prevent a memory leak
     delete sasha_calle_node;
