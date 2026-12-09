@@ -8,10 +8,13 @@
 #include <ctime>
 #include <print>
 #include <set>
+#include <memory>
 
 struct OneWayNode {
     int val;
     OneWayNode *next;
+    OneWayNode() {};
+    OneWayNode(int val) : val(val) {}
 };
 
 struct TwoWayNode {
@@ -46,6 +49,43 @@ void printNumRecursion(int num) {
 
     std::cout << num << std::endl;
     printNumRecursion(num - 1);
+};
+
+// l1 = 345  l2 = 234
+OneWayNode* reverseSum(OneWayNode *l1, OneWayNode *l2) {
+    int remainder = 0;
+    int sum = 0;
+    OneWayNode *head = nullptr;
+    OneWayNode *tail = nullptr;
+
+    while (l1 != nullptr || l2 != nullptr || remainder != 0) {
+        sum = remainder;
+
+        if (l1 != nullptr) {
+            sum += l1->val;
+            l1 = l1->next;
+        }
+
+        if (l2 != nullptr) {
+            sum += l2->val;
+            l2 = l2->next;
+        }
+
+        OneWayNode *new_node = new OneWayNode(sum % 10);
+        // auto new_node = std::make_unique<OneWayNode>(sum % 10);
+        remainder = sum / 10;
+
+        if (head == nullptr) {
+            head = new_node;
+            tail = new_node;
+        }
+        else {
+            tail->next = new_node;
+            tail = new_node;
+        }
+        
+    }
+    return head;
 };
 
 int main () {
@@ -758,35 +798,66 @@ int main () {
     std::cout << num_3 + num_4 << std::endl;
 
     // 1353
-    std::cout << 897 + 456 << std::endl;
+    std::cout << 798 + 654 << std::endl;
 
-    OneWayNode *c_1 = new OneWayNode();
-    OneWayNode *c_2 = new OneWayNode();
-    OneWayNode *c_3 = new OneWayNode();
+    OneWayNode *c_1 = new OneWayNode(8);
+    OneWayNode *c_2 = new OneWayNode(9);
+    OneWayNode *c_3 = new OneWayNode(7);
 
-    OneWayNode *d_1 = new OneWayNode();
-    OneWayNode *d_2 = new OneWayNode();
-    OneWayNode *d_3 = new OneWayNode();
-
-    c_1->val = 8;
-    c_1->next = c_2;
-
-    c_2->val = 9;
-    c_2->next = c_3;
-
-    c_3->val = 7;
-
-    d_1->val = 4;
-    d_1->next = d_2;
-
-    d_2->val = 5;
-    d_2->next = d_3;
-
-    d_3->val = 6;
-
+    OneWayNode *d_1 = new OneWayNode(4);
+    OneWayNode *d_2 = new OneWayNode(5);
+    OneWayNode *d_3 = new OneWayNode(6);
 
     
-    // deleted off of the heap to prevent a data leak
+    c_1->next = c_2;
+    c_2->next = c_3;
+
+    d_1->next = d_2;
+    d_2->next = d_3;
+
+    // 5
+    std::cout << 5 % 10 << std::endl;
+    // 975
+    std::cout << 543 + 432 << std::endl;
+    // 0
+    std::cout << 5 / 10 << std::endl;
+
+    OneWayNode *sum_node_1 = reverseSum(c_1, d_1);
+
+    std::cout << sum_node_1->val << std::endl;
+
+    OneWayNode *g_1 = new OneWayNode(2);
+    OneWayNode *g_2 = new OneWayNode(3);
+
+    g_1->next = g_2;
+
+
+    OneWayNode *h_1 = new OneWayNode(4);
+    OneWayNode *h_2 = new OneWayNode(5);
+
+    h_1->next = h_2;
+
+    // 86
+    std::cout << 54 + 32 << std::endl;
+
+    OneWayNode *sum_node_2 = reverseSum(g_1, h_1);
+
+    std::cout << sum_node_2->next->val << std::endl;
+
+    std::cout << __cplusplus << std::endl;
+
+    TwoWayNode *crash_bandicoot_node = new TwoWayNode("Crash Bandicoot");
+    TwoWayNode *neo_cortex_node = new TwoWayNode("Neo Cortex");
+    TwoWayNode *coco_bandicoot_node = new TwoWayNode("Coco Bandicoot");
+    TwoWayNode *tiny_tiger_node = new TwoWayNode("Tiny Tiger");
+    TwoWayNode *dingodile_node = new TwoWayNode("Dingodile");
+    TwoWayNode *n_ginn_node = new TwoWayNode("N. Ginn");
+    TwoWayNode *ripper_roo_node = new TwoWayNode("Ripper Roo");
+    TwoWayNode *crunch_bandicoot_node = new TwoWayNode("Crunch Bandicoot");
+    TwoWayNode *n_trance_node = new TwoWayNode("N. Trance");
+    TwoWayNode *spyro_node = new TwoWayNode("Spyro");
+
+    // deleted off of the heap to prevent a memory leak
     delete sasha_calle_node;
     delete sky_ferreira_node;
     delete addie_flynn_node;
@@ -796,13 +867,13 @@ int main () {
     delete anna_sawai_node;
     delete victoria_justice_node;
 
-    // deleted off of the heap to prevent a data leak
+    // deleted off of the heap to prevent a memory leak
     delete banjo_node;
     delete kazooie_node;
     delete ratchet_node;
     delete clank_node;
 
-    // deleted off of the heap to prevent a data leak
+    // deleted off of the heap to prevent a memory leak
     delete camila_mendes_node;
     delete lili_reinhart_node;
     delete madelaine_petsch_node;
@@ -811,11 +882,49 @@ int main () {
     delete alicia_vikander_node;
     delete addison_rae_node;
 
-    // deleted off of the heap to prevent a data leak
+    // deleted off of the heap to prevent a memory leak
     delete taylor_anderson_heide_node;
     delete cory_thiesse_node;
     delete tara_peterson_node;
     delete tabitha_peterson_node;
+
+    // deleted off of the heap to prevent a memory leak
+    delete c_1;
+    delete c_2;
+    delete c_3;
+    delete d_1;
+    delete d_2;
+    delete d_3;
+    delete g_1;
+    delete g_2;
+    delete h_1;
+    delete h_2;
+
+    // deleted off of the heap to prevent a memory leak
+    while (sum_node_1 != nullptr) {
+        OneWayNode *current = sum_node_1;
+        sum_node_1 = sum_node_1->next;
+        delete current;
+    }
+
+    // deleted off of the heap to prevent a memory leak
+    while (sum_node_2 != nullptr) {
+        OneWayNode *current = sum_node_2;
+        sum_node_2 = sum_node_2->next;
+        delete current;
+    }
+
+    // deleted off of the heap to prevent a memory leak
+    delete crash_bandicoot_node;
+    delete neo_cortex_node;
+    delete coco_bandicoot_node;
+    delete dingodile_node;
+    delete tiny_tiger_node;
+    delete n_ginn_node;
+    delete ripper_roo_node;
+    delete crunch_bandicoot_node;
+    delete n_trance_node;
+    delete spyro_node;
 
     return 37;
 }
