@@ -81,10 +81,36 @@ OneWayNode* reverseSum(OneWayNode *l1, OneWayNode *l2) {
         }
         else {
             tail->next = new_node;
-            tail = new_node;
+            tail = tail->next;
         }
         
     }
+    return head;
+};
+
+OneWayNode* reverseLinkedList(OneWayNode *l1) {
+    std::vector<int> nums_vec = {};
+    OneWayNode *head = nullptr;
+    OneWayNode *tail = nullptr;
+
+    while (l1 != nullptr) {
+      nums_vec.push_back(l1->val);
+      l1 = l1->next;
+    }
+
+    int i = nums_vec.size() - 1;
+    for (; i >= 0; i--) {
+      OneWayNode *new_node = new OneWayNode(nums_vec[i]);
+      if (head == nullptr) {
+        head = new_node;
+        tail = new_node;
+      }
+      else {
+        tail->next = new_node;
+        tail = tail->next;
+      }
+    }
+
     return head;
 };
 
@@ -958,6 +984,42 @@ int main () {
     std::cout << cool_girl_map_3.at(sasha_calle_node->id) << std::endl;
     // Maika Monroe
     std::cout << cool_girl_map_3.at(maika_monroe_node->id) << std::endl;
+    // 5
+    std::cout << cool_girl_map_3.size() << std::endl;
+    // 1 (true)
+    std::cout << cool_girl_map_3.contains(anna_sawai_node->id) << std::endl;
+
+    std::cout << "-----------------------------------------------------------------" << std::endl;
+
+    // Taylor Anderson-Heide
+    std::cout << usa_womens_curling_team->name << std::endl;
+
+    std::cout << "-----------------------------------------------------------------" << std::endl;
+
+    // nullptr
+    std::cout << nullptr << std::endl;
+
+    std::cout << "--------------------------------------------------" << std::endl;
+
+    OneWayNode *j_1 = new OneWayNode(4);
+    OneWayNode *j_2 = new OneWayNode(7);
+    OneWayNode *j_3 = new OneWayNode(9);
+    OneWayNode *j_4 = new OneWayNode(2);
+
+    j_1->next = j_2;
+    j_2->next = j_3;
+    j_3->next = j_4;
+
+    OneWayNode *reverse_list_1 = reverseLinkedList(j_1);
+
+    // 2
+    std::cout << reverse_list_1->val << std::endl;
+    // 9
+    std::cout << reverse_list_1->next->val << std::endl;
+    // 7
+    std::cout << reverse_list_1->next->next->val << std::endl;
+    // 4
+    std::cout << reverse_list_1->next->next->next->val << std::endl;
 
     // deleted off of the heap to prevent a memory leak
     delete sasha_calle_node;
@@ -1017,6 +1079,13 @@ int main () {
     }
 
     // deleted off of the heap to prevent a memory leak
+    while (reverse_list_1 != nullptr) {
+        OneWayNode *current = reverse_list_1;
+        reverse_list_1 = reverse_list_1->next;
+        delete current;
+    }
+
+    // deleted off of the heap to prevent a memory leak
     delete crash_bandicoot_node;
     delete neo_cortex_node;
     delete coco_bandicoot_node;
@@ -1027,6 +1096,12 @@ int main () {
     delete crunch_bandicoot_node;
     delete n_trance_node;
     delete spyro_node;
+
+    // deleted off of the heap to prevent a memory leak
+    delete j_1;
+    delete j_2;
+    delete j_3;
+    delete j_4;
 
     return 37;
 }
