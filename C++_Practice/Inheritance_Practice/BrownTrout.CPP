@@ -1021,6 +1021,36 @@ int main () {
     // 4
     std::cout << reverse_list_1->next->next->next->val << std::endl;
 
+    std::string meghann_fahy = "Meghann Fahy";
+
+    std::string *meghann_fahy_ptr = &meghann_fahy;
+
+    // Meghann Fahy
+    std::cout << meghann_fahy << std::endl;
+    // 0x16d27d338
+    std::cout << meghann_fahy_ptr << std::endl;
+    // 0x16f3f9338
+    std::cout << &meghann_fahy << std::endl;
+    // Meghann Fahy
+    std::cout << *meghann_fahy_ptr << std::endl;
+
+    std::vector<std::string> robo_vector_3 = {
+        "Hank-44",
+        "Warren-21",
+        "Mellon-Tech",
+        "Eggplant-Head",
+    };
+
+    // 0x16fc412b8
+    std::cout << &robo_vector_3 << std::endl;
+
+    std::vector<std::string> *robo_vector_4 = &robo_vector_3;
+
+    // Mellon-Tech
+    std::cout << robo_vector_4->at(2) << std::endl;
+    // 4
+    std::cout << robo_vector_4->size() << std::endl;
+
     // deleted off of the heap to prevent a memory leak
     delete sasha_calle_node;
     delete sky_ferreira_node;
