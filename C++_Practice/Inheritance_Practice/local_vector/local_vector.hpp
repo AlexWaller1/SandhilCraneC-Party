@@ -38,6 +38,13 @@ class local_vector {
             data[current_size++] = value;
         }
 
+        void pop_back() {
+            if (current_size > 0) {
+                --current_size;
+            }
+        }
+
+        // Overload [] for array-style indexing
         T& operator[](size_t index) {
             return data[index];
         }
