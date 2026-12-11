@@ -2,7 +2,7 @@
 #include <stdexcept> // For std::out_of_range
 
 template <typename T>
-class Local_Vector {
+class local_vector {
     private:
         T* data;
         size_t current_size;
@@ -24,10 +24,10 @@ class Local_Vector {
 
     public:
         // Constructor: Start with a small initial capacity
-        Local_Vector() : data(new T[2]), current_size(0), current_capacity(2) {}
+        local_vector() : data(new T[2]), current_size(0), current_capacity(2) {}
 
         // Destructor: Crucial in C++ to prevent memory leaks
-        ~Vector() {
+        ~local_vector() {
             delete[] data;
         }
 
