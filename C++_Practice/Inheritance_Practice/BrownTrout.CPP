@@ -1051,6 +1051,44 @@ int main () {
     // 4
     std::cout << robo_vector_4->size() << std::endl;
 
+    int num_101 = 101;
+    int num_102 = 102;
+    int num_103 = 103;
+    int num_104 = 104;
+    int num_105 = 105;
+
+    std::vector<int> nums_vector = {
+        num_101,
+        num_102,
+        num_103,
+        num_104,
+        num_105,
+    };
+
+    int char_to_int_1 = '4' - 0;
+    int char_to_int_2 = '7' - 0;
+
+    // 13111 (look into why this is)
+    std::cout << char_to_int_2 << std::endl;
+    // 52 (look into why this is)
+    std::cout << char_to_int_1 << std::endl;
+
+    int char_to_int_3 = '9' - '0';
+    int char_to_int_4 = '5' - '0';
+    int char_to_int_5 = 'w' - '0';
+    int char_to_int_6 = '0' - '0';
+
+    // 9
+    std::cout << char_to_int_3 << std::endl;
+    // 5
+    std::cout << char_to_int_4 << std::endl;
+    // 71
+    std::cout << char_to_int_5 << std::endl;
+    // 0
+    std::cout << char_to_int_6 << std::endl;
+
+    
+
     // deleted off of the heap to prevent a memory leak
     delete sasha_calle_node;
     delete sky_ferreira_node;

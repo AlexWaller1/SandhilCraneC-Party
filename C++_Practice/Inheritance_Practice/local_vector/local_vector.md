@@ -108,3 +108,66 @@
 
       - .at(index) (Safe, Bounds-Checked): Checks if index >= current_size first. If it is out of bounds, it
         throws an std::out_of_range exception instead of letting you read popped or invalid data.
+
+# What is size_t?
+
+   - size_t is an unsigned integer type designed specifically to represent the size of any object in 
+     memory and to index arrays.
+
+   - Unlike JavaScript, which uses a single number type for almost everything, C++ has specific types 
+     tailored to hardware architecture.
+
+   - Why use size_t instead of int?
+
+     - It cannot be negative (unsigned): Array inidices, sizes, and capacities can never be less than 0.
+       Because size_t is unsigned, it doesn't waste half of its number range on negative numbers.
+
+     - It scales with your system: A standard int us usually 32 bits, which maxes out around 2.1 billion.
+       On a modern 64-bit computer, size_t is automatically 64 bits, allowing your vector to hold trillions
+       of elements if you have enough RAM.
+
+    # One Trap to Watch Out For
+
+    - Because size_t is unsigned, subtracting below 0 causes integer underflow - it wraps around to a massive
+        positive number (e.g., 18,446,744,073,709,551,615 on 64-bit systems).
+
+    - For example. looping backwards with size_t will cause an infinite loop:
+
+        // BUG: When i is 0, --i wraps around to a huge positive number, so i >=0 is always true 
+        for (size_t i = vec.size() - 1; i>= 0; --i) { ... }
+
+    - In pop_back(), we wrote if (current_size > 0) specifically to prevent current_size from 
+        underflowing past zero.
+
+# Is the idea of this being a template class based being type dependent?
+
+  - Yes, that is the exact reason. Because C++ is statically typed and deals directly with raw memory layouts,
+    the compiler must know the exact byte size and behavior of the elements of the elements before it can 
+    allocate memory or copy them.
+
+  - In JavaScript, an array is actually a list of pointers to separate objects scattered across memory, so a 
+    single JS array can effortlessly hold [42, "hello", true].
+
+  - In C++, a vector stores its elements directly next to each other in one continuous block of memory:
+
+    - An int takes up 4 bytes. Moving to the next element (data[i]) means jumping forward 4 bytes in memory.
+
+    - A std::string takes up 24 or 32 bytes (depending on the compiler) and requires running custom code to 
+      copy its characters when resized.
+
+    - Because the memory math and copying rules are completely different for an int versus a std::string, a 
+      single C++ vector cannot hold mixed types, and it cannot be compiled without knowing T is.
+
+    - How template <typename T> solves this
+
+    - Instead of forcing you to copy-paste and write IntVector, StringVector, and DoubleVector manually,
+      template <typename T> turns your class into a code generator.
+
+    - When you write:
+
+      vector<int> numbers;
+      vector<std::string> words;
+
+    - Behind the scenes during compilation, C++ literally stamps out two completely separate classes in 
+      machine code - one where every T is replaced with int (doing 4-byte memory jumps), and another where
+      every T is replaced with std::string (doing 32-byte jumps and calling string copy constructors).
