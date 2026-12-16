@@ -114,6 +114,22 @@ OneWayNode* reverseLinkedList(OneWayNode *l1) {
     return head;
 };
 
+int stringToInteger(std::string &str) {
+    int sign = 1;
+
+    int i = 0;
+    for (; i < str.size(); i++) {
+        if (str.at(i) == '-') {
+            sign = -1;
+        }
+    }
+
+    int j = 0;
+    for (; j < str.size(); j++) {
+
+    }
+};
+
 int main () {
 
     std::string crash_bandicoot = "Crash Bandicoot";
@@ -1086,6 +1102,71 @@ int main () {
     std::cout << char_to_int_5 << std::endl;
     // 0
     std::cout << char_to_int_6 << std::endl;
+
+    int min_32 = -2147483648;
+    int max_32 = 2147483647;
+
+    // -2147483648
+    std::cout << min_32 << std::endl;
+    // 2147483647
+    std::cout << max_32 << std::endl;
+
+    int char_to_int_7 = '2' - '0';
+    int char_to_int_8 = '5' - '0';
+    int char_to_int_9 = '9' - '0';
+    
+    // 2
+    std::cout << char_to_int_7 << std::endl;
+    // 5
+    std::cout << char_to_int_8 << std::endl;
+    // 9
+    std::cout << char_to_int_9 << std::endl;
+
+    int char_to_int_10 = 'a' - '0';
+    int char_to_int_11 = 'b' - '0';
+    int char_to_int_12 = 'c' - '0';
+
+    // 49
+    std::cout << char_to_int_10 << std::endl;
+    // 50
+    std::cout << char_to_int_11 << std::endl;
+    // 51
+    std::cout << char_to_int_12 << std::endl;
+
+    int char_to_int_13 = '!' - '0';
+    int char_to_int_14 = '0' - '0';
+    int char_to_int_15 = '-' - '0';
+
+    // -15
+    std::cout << char_to_int_13 << std::endl;
+    // 0
+    std::cout << char_to_int_14 << std::endl;
+    // -3
+    std::cout << char_to_int_15 << std::endl;
+
+    int num_41 = 031;
+
+    // 25 (base 8)
+    std::cout << num_41 << std::endl;
+
+    std::cout << "-------------------------------------------------------" << std::endl;
+
+    std::string str_num_1 = "456";
+    int test_num_1 = 1;
+
+    for (int i_2 = 0; i_2 < str_num_1.size(); i_2++) {
+        if (i_2 == 0) {
+            test_num_1 = str_num_1.at(i_2) - '0';
+        }
+        else {
+            test_num_1 = (test_num_1 * 10) + (str_num_1.at(i_2) - '0');
+        }
+    }
+
+    // 456
+    std::cout << test_num_1 << std::endl;
+    
+
 
     
 
