@@ -116,18 +116,49 @@ OneWayNode* reverseLinkedList(OneWayNode *l1) {
 
 int stringToInteger(std::string &str) {
     int sign = 1;
+    // -2,147,483,648 to 2,147,483,647
+    int max = 2147483647;
+    int min = -2147483648;
 
     int i = 0;
     for (; i < str.size(); i++) {
         if (str.at(i) == '-') {
             sign = -1;
+            break;
+        }
+        
+    }
+
+    bool first_int = false;
+    int returnInt = 1;
+    int j = 0;
+    for (; j < str.size(); j++) {
+        int ascii_val = str.at(j) - '0';
+        if ((first_int == true) && (ascii_val >= 0) && (ascii_val <= 9)) {
+            if ((returnInt * 10 + (ascii_val)) > max) {
+                returnInt = max;
+            }
+            else if ((returnInt * 10 + (ascii_val)) < min) {
+                returnInt = min;
+            }
+            else {
+                returnInt = returnInt * 10 + (ascii_val);
+            }
+        }
+        if ((first_int == false) && (ascii_val >= 0) && (ascii_val <= 9)) {
+            first_int = true;
+            returnInt = ascii_val;
+        }
+        if ((first_int == true) && (ascii_val < 0) || (ascii_val > 9)) {
+            break;
         }
     }
 
-    int j = 0;
-    for (; j < str.size(); j++) {
-
+    if (first_int == false) {
+        return 0;
     }
+
+    return sign * returnInt;
 };
 
 int main () {
@@ -1165,7 +1196,51 @@ int main () {
 
     // 456
     std::cout << test_num_1 << std::endl;
-    
+
+    std::cout << "----------------------------------------------------------" << std::endl;
+
+    std::string str_num_2 = "0345";
+    std::string str_num_3 = "234";
+    std::string str_num_4 = "78";
+    std::string str_num_5 = "-0567";
+    std::string str_num_6 = "-0045";
+    std::string str_num_7 = "00037fforo0xc";
+    std::string str_num_8 = "0-1";
+    std::string str_num_9 = "-005609";
+    std::string str_num_10 = "words and 987";
+    std::string str_num_11 = "  -042";
+
+    int reNum1 = stringToInteger(str_num_2);
+    int reNum2 = stringToInteger(str_num_3);
+    int reNum3 = stringToInteger(str_num_4);
+    int reNum4 = stringToInteger(str_num_5);
+    int reNum5 = stringToInteger(str_num_6);
+    int reNum6 = stringToInteger(str_num_7);
+    int reNum7 = stringToInteger(str_num_8);
+    int reNum8 = stringToInteger(str_num_9);
+    int reNum9 = stringToInteger(str_num_10);
+    int reNum10 = stringToInteger(str_num_11);
+
+    // 345
+    std::cout << reNum1 << std::endl;
+    // 234
+    std::cout << reNum2 << std::endl;
+    // 78
+    std::cout << reNum3 << std::endl;
+    // -567
+    std::cout << reNum4 << std::endl;
+    // -45
+    std::cout << reNum5 << std::endl;
+    // 37
+    std::cout << reNum6 << std::endl;
+    // 0
+    std::cout << reNum7 << std::endl;
+    // -5609
+    std::cout << reNum8 << std::endl;
+    // 0
+    std::cout << reNum9 << std::endl;
+    // -42
+    std::cout << reNum10 << std::endl;
 
 
     
