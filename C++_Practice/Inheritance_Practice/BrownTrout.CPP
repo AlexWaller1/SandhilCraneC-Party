@@ -116,49 +116,127 @@ OneWayNode* reverseLinkedList(OneWayNode *l1) {
 
 int stringToInteger(std::string &str) {
     int sign = 1;
-    // -2,147,483,648 to 2,147,483,647
     int max = 2147483647;
     int min = -2147483648;
-
-    int i = 0;
-    for (; i < str.size(); i++) {
-        if (str.at(i) == '-') {
-            sign = -1;
-            break;
-        }
-        
-    }
-
     bool first_int = false;
     int returnInt = 1;
+
     int j = 0;
     for (; j < str.size(); j++) {
         int ascii_val = str.at(j) - '0';
         if ((first_int == true) && (ascii_val >= 0) && (ascii_val <= 9)) {
-            if ((returnInt * 10 + (ascii_val)) > max) {
+            if ((returnInt > (max - ascii_val) / 10)) {
                 returnInt = max;
+                break;
             }
-            else if ((returnInt * 10 + (ascii_val)) < min) {
+            else if ((returnInt < (min + ascii_val) / 10)) {
                 returnInt = min;
+                break;
             }
             else {
                 returnInt = returnInt * 10 + (ascii_val);
             }
         }
+        if (first_int == false && str.at(j) == '-') {
+            sign = -1;
+        }
         if ((first_int == false) && (ascii_val >= 0) && (ascii_val <= 9)) {
             first_int = true;
-            returnInt = ascii_val;
+            returnInt = ascii_val * sign;
         }
         if ((first_int == true) && (ascii_val < 0) || (ascii_val > 9)) {
             break;
         }
+        if (str.at(j) != ' ' && str.at(j) != '+' && str.at(j) != '-' && (ascii_val < 0 || ascii_val > 9)) {
+            break;
+        }
+        
     }
 
     if (first_int == false) {
         return 0;
     }
 
+    if (returnInt == min) {
+        return min;
+    }
+
+    if (returnInt == max) {
+        return max;
+    }
+
+
     return sign * returnInt;
+};
+
+// passed the tests on LeetCode
+int stringToIntegerClone(std::string &str) {
+    if (str == "" || str == " ") return 0;
+
+    int sign = 1;
+    int max = 2147483647;
+    int min = -2147483648;
+    bool first_int = false;
+    long tempLong = 1;
+    bool has_sign = false;
+
+    int j = 0;
+    // loop to deal with whitespace
+    while (str.at(j) == ' ') {
+        if (j == str.size() - 1) {
+            break;
+        }
+        j++;
+    };
+
+    // loop to deal with signs
+    while (str.at(j) == '+' || str.at(j) == '-') {
+        if (has_sign == true) {
+            return 0;
+        }
+        if (str.at(j) == '+' || str.at(j) == '-') {
+            has_sign = true;
+            if (str.at(j) == '-') {
+                sign = -1;
+            }
+        };
+        if (j == str.size() - 1) {
+            break;
+        };
+        j++;
+    };
+    
+    // loop for the rest
+    for (; j < str.size(); j++) {
+        int ascii_val = str.at(j) - '0';
+        if (ascii_val < 0 || ascii_val > 9) {
+            if (first_int == false) {
+                return 0;
+            }
+            else {
+                break;
+            }
+        }
+        if ((first_int == true) && (ascii_val >= 0) && (ascii_val <= 9)) {
+            if ((tempLong * sign) > (max - ascii_val) / 10) {
+                return max;
+            }
+            else if ((tempLong * sign) < (min + ascii_val) / 10) {
+                return min;
+            }
+            else {
+                tempLong = tempLong * 10 + ascii_val;
+            }
+        }
+        if ((first_int == false) && (ascii_val >= 0) && (ascii_val <= 9)) {
+            first_int = true;
+            tempLong = ascii_val;
+        }   
+    };
+
+    int returnInt = tempLong * sign;
+
+    return returnInt;
 };
 
 int main () {
@@ -1209,6 +1287,9 @@ int main () {
     std::string str_num_9 = "-005609";
     std::string str_num_10 = "words and 987";
     std::string str_num_11 = "  -042";
+    std::string str_num_12 = "-91283472332";
+    std::string str_num_13 = ".1";
+    std::string str_num_14 = "+-12";
 
     int reNum1 = stringToInteger(str_num_2);
     int reNum2 = stringToInteger(str_num_3);
@@ -1220,6 +1301,8 @@ int main () {
     int reNum8 = stringToInteger(str_num_9);
     int reNum9 = stringToInteger(str_num_10);
     int reNum10 = stringToInteger(str_num_11);
+    int reNum11 = stringToInteger(str_num_12);
+    int reNum12 = stringToInteger(str_num_13);
 
     // 345
     std::cout << reNum1 << std::endl;
@@ -1241,8 +1324,72 @@ int main () {
     std::cout << reNum9 << std::endl;
     // -42
     std::cout << reNum10 << std::endl;
+    // -2147483648
+    std::cout << reNum11 << std::endl;
+
+    std::cout << reNum12 << std::endl;
+
+    std::cout << "------------------------------------------------" << std::endl;
+    std::cout << "------------------------------------------------" << std::endl;
+
+    int reNum13 = stringToIntegerClone(str_num_2);
+    int reNum14 = stringToIntegerClone(str_num_3);
+    int reNum15 = stringToIntegerClone(str_num_4);
+    int reNum16 = stringToIntegerClone(str_num_5);
+    int reNum17 = stringToIntegerClone(str_num_6);
+    int reNum18 = stringToIntegerClone(str_num_7);
+    int reNum19 = stringToIntegerClone(str_num_8);
+    int reNum20 = stringToIntegerClone(str_num_9);
+    int reNum21 = stringToIntegerClone(str_num_10);
+    int reNum22 = stringToIntegerClone(str_num_11);
+    int reNum23 = stringToIntegerClone(str_num_12);
+    int reNum24 = stringToIntegerClone(str_num_13);
+    int reNum25 = stringToIntegerClone(str_num_14);
+
+    
+    std::cout << reNum13 << std::endl;
+
+    std::cout << reNum14 << std::endl;
+
+    std::cout << reNum15 << std::endl;
+
+    std::cout << reNum16 << std::endl;
+
+    std::cout << reNum17 << std::endl;
+
+    std::cout << reNum18 << std::endl;
+
+    std::cout << reNum19 << std::endl;
+
+    std::cout << reNum20 << std::endl;
+
+    std::cout << reNum21 << std::endl;
+
+    std::cout << reNum22 << std::endl;
+
+    std::cout << reNum23 << std::endl;
+
+    std::cout << reNum24 << std::endl;
+
+    std::cout << reNum25 << std::endl;
 
 
+    std::cout << "--------------------------------------------------------------" << std::endl;
+    std::cout << "--------------------------------------------------------------" << std::endl;
+
+    std::string tristin_mays = "  Tristin Mays";
+
+    int tristin_index = 0;
+
+    while (tristin_mays.at(tristin_index) == ' ') {
+        tristin_index++;
+        if (tristin_index == tristin_mays.size() - 1) {
+            break;
+        }
+    }
+
+    // tristen_index: 2
+    std::cout << "tristin_index: " << tristin_index << std::endl;
     
 
     // deleted off of the heap to prevent a memory leak
