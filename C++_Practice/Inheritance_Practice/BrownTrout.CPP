@@ -1390,6 +1390,20 @@ int main () {
 
     // tristen_index: 2
     std::cout << "tristin_index: " << tristin_index << std::endl;
+
+    std::string connie_rubirosa = "Connie Rubirosa";
+    std::string abbie_carmichael = "Abbie Carmichael";
+    std::string alexandra_borgia = "Alexandra Borgia";
+    std::string serena_southerlyn = "Serena Southerlyn";
+    std::string carey_lowell = "Carey Lowell";
+    std::string samantha_maroun = "Samantha Maroun";
+
+    TwoWayNode *connie_rubirosa_node = new TwoWayNode(connie_rubirosa);
+    TwoWayNode *abbie_carmichael_node = new TwoWayNode(abbie_carmichael);
+    TwoWayNode *alexandra_borgia_node = new TwoWayNode(alexandra_borgia);
+    TwoWayNode *serena_southerlyn_node = new TwoWayNode(serena_southerlyn);
+    TwoWayNode *carey_lowell_node = new TwoWayNode(carey_lowell);
+    TwoWayNode *samantha_maroun_node = new TwoWayNode(samantha_maroun);
     
 
     // deleted off of the heap to prevent a memory leak
@@ -1473,6 +1487,14 @@ int main () {
     delete j_2;
     delete j_3;
     delete j_4;
+
+    // deleted off of the heap to prevent a memory leak
+    delete carey_lowell_node;
+    delete abbie_carmichael_node;
+    delete serena_southerlyn_node;
+    delete alexandra_borgia_node;
+    delete connie_rubirosa_node;
+    delete samantha_maroun_node;
 
     return 37;
 }
