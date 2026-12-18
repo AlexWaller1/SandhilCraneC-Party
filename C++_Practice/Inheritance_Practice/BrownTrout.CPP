@@ -1508,6 +1508,20 @@ int main () {
     std::cout << rachel_leigh_cook_clone[0] << std::endl;
     // 66 (ascii number)
     std::cout << rachel_leigh_cook_clone[0] - '0' << std::endl;
+
+    int rachel_leigh_cook_int_1 = (rachel_leigh_cook[0] - '0') + (rachel_leigh_cook_clone[0] - '0');
+
+    // 100
+    std::cout << rachel_leigh_cook_int_1 << std::endl;
+
+    int t_ascii_case_sum = ('t' - '0') + ('T' - '0');
+
+    int u_char_int_ascii = ('u' - '0') + ('U' - '0');
+
+    // 104
+    std::cout << t_ascii_case_sum << std::endl;
+    // 106
+    std::cout << u_char_int_ascii << std::endl;
     
 
     // deleted off of the heap to prevent a memory leak
