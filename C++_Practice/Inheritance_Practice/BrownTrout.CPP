@@ -1482,6 +1482,32 @@ int main () {
 
     // Paul Robinette
     std::cout << law_and_order_adas->name << std::endl;
+
+    std::string rachel_leigh_cook = {
+        'R', 'a', 'c', 'h', 'e', 'l', ' ',
+        'L', 'e', 'i', 'g', 'h', ' ',
+        'C', 'o', 'o', 'k'
+    };
+
+    // Rachel Leigh Cook
+    std::cout << rachel_leigh_cook << std::endl;
+    // R
+    std::cout << rachel_leigh_cook[0] << std::endl;
+    // 34 (ascii number)
+    std::cout << rachel_leigh_cook[0] - '0' << std::endl;
+    // R
+    std::cout << rachel_leigh_cook.at(0) << std::endl;
+
+    std::cout << "--------------------------------------------------" << std::endl;
+
+    std::string rachel_leigh_cook_clone = "rachel leigh cook";
+
+    // rachel leigh cook
+    std::cout << rachel_leigh_cook_clone << std::endl;
+    // r
+    std::cout << rachel_leigh_cook_clone[0] << std::endl;
+    // 66 (ascii number)
+    std::cout << rachel_leigh_cook_clone[0] - '0' << std::endl;
     
 
     // deleted off of the heap to prevent a memory leak
