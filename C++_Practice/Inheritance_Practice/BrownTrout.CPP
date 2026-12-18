@@ -1404,6 +1404,22 @@ int main () {
     TwoWayNode *serena_southerlyn_node = new TwoWayNode(serena_southerlyn);
     TwoWayNode *carey_lowell_node = new TwoWayNode(carey_lowell);
     TwoWayNode *samantha_maroun_node = new TwoWayNode(samantha_maroun);
+
+    carey_lowell_node->next = abbie_carmichael_node;
+    
+    abbie_carmichael_node->prev = carey_lowell_node;
+    abbie_carmichael_node->next = serena_southerlyn_node;
+
+    serena_southerlyn_node->prev = abbie_carmichael_node;
+    serena_southerlyn_node->next = alexandra_borgia_node;
+
+    alexandra_borgia_node->prev = serena_southerlyn_node;
+    alexandra_borgia_node->next = connie_rubirosa_node;
+
+    connie_rubirosa_node->prev = alexandra_borgia_node;
+    connie_rubirosa_node->next = samantha_maroun_node;
+
+    samantha_maroun_node->prev = connie_rubirosa_node;
     
 
     // deleted off of the heap to prevent a memory leak
