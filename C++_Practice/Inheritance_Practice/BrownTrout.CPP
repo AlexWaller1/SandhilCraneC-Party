@@ -1391,6 +1391,11 @@ int main () {
     // tristen_index: 2
     std::cout << "tristin_index: " << tristin_index << std::endl;
 
+    std::cout << "-------------------------------------------------------------" << std::endl;
+    std::cout << "-------------------------------------------------------------" << std::endl;
+
+    std::string paul_robinette = "Paul Robinette";
+    std::string claire_kincaid = "Claire Kincaid";
     std::string connie_rubirosa = "Connie Rubirosa";
     std::string abbie_carmichael = "Abbie Carmichael";
     std::string alexandra_borgia = "Alexandra Borgia";
@@ -1398,6 +1403,8 @@ int main () {
     std::string carey_lowell = "Carey Lowell";
     std::string samantha_maroun = "Samantha Maroun";
 
+    TwoWayNode *paul_robinette_node = new TwoWayNode(paul_robinette);
+    TwoWayNode *claire_kincaid_node = new TwoWayNode(claire_kincaid);
     TwoWayNode *connie_rubirosa_node = new TwoWayNode(connie_rubirosa);
     TwoWayNode *abbie_carmichael_node = new TwoWayNode(abbie_carmichael);
     TwoWayNode *alexandra_borgia_node = new TwoWayNode(alexandra_borgia);
@@ -1405,6 +1412,12 @@ int main () {
     TwoWayNode *carey_lowell_node = new TwoWayNode(carey_lowell);
     TwoWayNode *samantha_maroun_node = new TwoWayNode(samantha_maroun);
 
+    paul_robinette_node->next = claire_kincaid_node;
+    
+    claire_kincaid_node->prev = paul_robinette_node;
+    claire_kincaid_node->next = carey_lowell_node;
+    
+    carey_lowell_node->prev = claire_kincaid_node;
     carey_lowell_node->next = abbie_carmichael_node;
     
     abbie_carmichael_node->prev = carey_lowell_node;
@@ -1420,6 +1433,55 @@ int main () {
     connie_rubirosa_node->next = samantha_maroun_node;
 
     samantha_maroun_node->prev = connie_rubirosa_node;
+
+    TwoWayNode *law_and_order_adas = paul_robinette_node;
+
+    while (law_and_order_adas->next != nullptr) {
+        // Paul Robinette
+        // Claire Kincaid
+        // Carey Lowell
+        // Abbie Carmichael
+        // Serena Sotherlyn
+        // Alexandra Borgia
+        // Connie Rubirosa
+        std::cout << law_and_order_adas->name << std::endl;
+        law_and_order_adas = law_and_order_adas->next;
+        if (law_and_order_adas->next == nullptr) {
+            // Samantha Maroun
+            std::cout << law_and_order_adas->name << std::endl;
+        }
+    }
+
+    std::cout << "---------------------------------------------" << std::endl;
+    std::cout << "---------------------------------------------" << std::endl;
+
+    // Samantha Maroun
+    std::cout << law_and_order_adas->name << std::endl;
+
+    std::cout << "---------------------------------------------" << std::endl;
+    std::cout << "---------------------------------------------" << std::endl;
+
+    while (law_and_order_adas->prev != nullptr) {
+        // Samantha Maroun
+        // Connie Rubirosa
+        // Alexandra Borgia
+        // Serena Southerlyn
+        // Abbie Carmichael
+        // Carey Lowell
+        // Claire Kincaid
+        std::cout << law_and_order_adas->name << std::endl;
+        law_and_order_adas = law_and_order_adas->prev;
+        if (law_and_order_adas->prev == nullptr) {
+            // Paul Robinette
+            std::cout << law_and_order_adas->name << std::endl;
+        }
+    }
+
+    std::cout << "----------------------------------------------" << std::endl;
+    std::cout << "----------------------------------------------" << std::endl;
+
+    // Paul Robinette
+    std::cout << law_and_order_adas->name << std::endl;
     
 
     // deleted off of the heap to prevent a memory leak
@@ -1511,6 +1573,8 @@ int main () {
     delete alexandra_borgia_node;
     delete connie_rubirosa_node;
     delete samantha_maroun_node;
+    delete claire_kincaid_node;
+    delete paul_robinette_node;
 
     return 37;
 }
