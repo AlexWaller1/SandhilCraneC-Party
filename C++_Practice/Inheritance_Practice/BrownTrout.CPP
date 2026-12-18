@@ -1518,10 +1518,22 @@ int main () {
 
     int u_char_int_ascii = ('u' - '0') + ('U' - '0');
 
+    int y_ascii_case_sum = ('y' - '0') + ('Y' - '0');
+
     // 104
     std::cout << t_ascii_case_sum << std::endl;
+    // 114
+    std::cout << y_ascii_case_sum << std::endl;
     // 106
     std::cout << u_char_int_ascii << std::endl;
+
+    std::string blank_space_1 = " ";
+    char blank_space_2 = ' ';
+
+    // -16
+    std::cout << blank_space_1[0] - '0' << std::endl;
+    // -16
+    std::cout << blank_space_2 - '0' << std::endl;
     
 
     // deleted off of the heap to prevent a memory leak
