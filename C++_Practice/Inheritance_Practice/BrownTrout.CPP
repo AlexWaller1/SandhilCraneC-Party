@@ -10,6 +10,7 @@
 #include <set>
 #include <memory>
 
+
 struct OneWayNode {
     int val;
     OneWayNode *next;
@@ -238,6 +239,31 @@ int stringToIntegerClone(std::string &str) {
 
     return returnInt;
 };
+
+std::vector<std::vector<std::string>> groupAnagrams(std::vector<std::string> &strs) {
+    std::unordered_map<std::string, std::vector<std::string>> sorted_strings;
+    std::vector<std::vector<std::string>> return_vec = {};
+
+    int i = 0;
+    for (; i < strs.size(); i++) {
+        std::string temp = strs[i];
+        std::sort(temp.begin(), temp.end());
+        
+        if (sorted_strings.contains(temp)) {
+            sorted_strings[temp].push_back(strs[i]);
+        }
+        else {
+            sorted_strings[temp] = { strs[i] };
+        }
+    }
+
+    
+    for (const auto &[key, val] : sorted_strings) {
+        return_vec.push_back(val);
+    }
+
+    return return_vec;
+}
 
 int main () {
 
@@ -1534,7 +1560,107 @@ int main () {
     std::cout << blank_space_1[0] - '0' << std::endl;
     // -16
     std::cout << blank_space_2 - '0' << std::endl;
+
+    std::cout << "------------------------------------------------------------------" << std::endl;
+    std::cout << "------------------------------------------------------------------" << std::endl;
+
+    std::vector<std::string> anagrams_1 = { "eat", "tea", "tan", "ate", "nat", "bat" };
+
+    std::vector<std::string> anagrams_2 = { "red", "der" };
+
+    std::vector<std::string> anagrams_3 = { "a" };
+
+    std::string inde_navarrette = "Inde Navarrette";
+
+    std::unordered_map<int, std::vector<std::string>> test_map;
     
+    test_map[1] = {};
+
+    test_map[1].push_back(crash_bandicoot);
+    test_map[1].push_back(neo_cortex);
+
+    // Crash Bandicoot
+    std::cout << test_map.at(1).at(0) << std::endl;
+    // Neo Cortex
+    std::cout << test_map.at(1).at(1) << std::endl;
+    // 2
+    std::cout << test_map.at(1).size() << std::endl;
+    // Crash Bandicoot
+    std::cout << crash_bandicoot << std::endl;
+
+    
+    std::string test_string_1 = "dcba";
+
+    std::string test_string_2 = "hgfe";
+
+    std::string test_string_3 = "zyxw";
+
+    std::sort(test_string_1.begin(), test_string_1.end());
+
+    std::sort(test_string_2.begin(), test_string_2.end());
+
+    std::sort(test_string_3.begin(), test_string_3.end());
+
+    // abcd
+    std::cout << test_string_1 << std::endl;
+    // efgh
+    std::cout << test_string_2 << std::endl;
+    // wxyz
+    std::cout << test_string_3 << std::endl;
+
+    std::cout << "------------------------------------------------" << std::endl;
+    std::cout << "------------------------------------------------" << std::endl;
+
+    std::unordered_map<int, std::string> sorted_strings;
+
+    sorted_strings[0] = test_string_1;
+    sorted_strings[1] = test_string_2;
+    sorted_strings[2] = test_string_3;
+
+    for (const auto &[key, val] : sorted_strings) {
+        // wxyz
+        // efgh
+        // abcd
+        std::cout << key << ": " << val << std::endl;
+    }
+
+    std::cout << "--------------------------------------------------" << std::endl;
+    std::cout << "--------------------------------------------------" << std::endl;
+
+    std::vector<std::vector<std::string>> group_anagrams_1 = groupAnagrams(anagrams_1);
+    std::vector<std::vector<std::string>> group_anagrams_2 = groupAnagrams(anagrams_2);
+    std::vector<std::vector<std::string>> group_anagrams_3 = groupAnagrams(anagrams_3);
+
+    
+    std::cout << group_anagrams_1.size() << std::endl;
+
+    std::cout << group_anagrams_2.size() << std::endl;
+
+    std::cout << group_anagrams_3.size() << std::endl;
+
+    std::cout << "---------------------------------------------" << std::endl;
+
+    int i_2 = 0;
+    for (; i_2 < group_anagrams_1[0].size(); i_2++) {
+        std::cout << group_anagrams_1[0][i_2] << std::endl;
+    }
+
+    std::cout << "---------------------------------------------" << std::endl;
+
+    int i_3 = 0;
+    for (; i_3 < group_anagrams_1[1].size(); i_3++) {
+        std::cout << group_anagrams_1[1][i_3] << std::endl;
+    }
+
+    std::cout << "--------------------------------------------" << std::endl;
+
+    int i_4 = 0;
+    for (; i_4 < group_anagrams_1[2].size(); i_4++) {
+        std::cout << group_anagrams_1[2][i_4] << std::endl;
+    }
+
+    std::cout << "--------------------------------------------" << std::endl;
+
 
     // deleted off of the heap to prevent a memory leak
     delete sasha_calle_node;
