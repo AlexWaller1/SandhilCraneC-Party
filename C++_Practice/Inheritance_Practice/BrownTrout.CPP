@@ -265,6 +265,59 @@ std::vector<std::vector<std::string>> groupAnagrams(std::vector<std::string> &st
     return return_vec;
 }
 
+std::vector<int> topKElements(std::vector<int> &nums, int k) {
+    std::unordered_map<int, int> nums_map;
+    std::vector<int> rt_vec = {};
+    std::vector<int> keys = {};
+    // nums: { 1, 2, 1, 2, 1, 2, 3, 1, 3, 2 }
+    int i = 0;
+    for (; i < nums.size(); i++) {
+        if (nums_map.contains(nums[i])) {
+            int new_val = nums_map.at(nums[i]);
+            new_val++;
+            nums_map[nums[i]] = new_val;
+        }
+        else {
+            nums_map[nums[i]] = 1;
+        }
+    }
+    // nums_map: { 1: 4, 2: 4, 3: 2 }
+
+    std::unordered_map<int, std::vector<int>> nums_map_inverse;
+
+    for (const auto &[key, val] : nums_map) {
+        if (nums_map_inverse.contains(val)) {
+            nums_map_inverse[val].push_back(key);
+        }
+        else {
+            nums_map_inverse[val] = { key };
+            keys.push_back(val);
+        }   
+    }
+
+    // nums_map_inverse: { 4: { 1, 2 }, 2: { 3 } }
+
+    std::sort(keys.begin(), keys.end());
+    // keys: { 2, 4 }
+    int j = keys.size() - 1;
+    int a = 0 ;
+    for (; a < k; a++) {
+        int u = 0;
+        for (; u < nums_map_inverse[keys[j]].size(); u++) {
+            rt_vec.push_back(nums_map_inverse[keys[j]][u]);
+            if (rt_vec.size() == k) {
+                break;
+            }
+        }
+        if (rt_vec.size() == k) {
+            break;
+        }
+        j--;
+    }
+
+    return rt_vec;
+}
+
 int main () {
 
     std::string crash_bandicoot = "Crash Bandicoot";
@@ -1660,6 +1713,46 @@ int main () {
     }
 
     std::cout << "--------------------------------------------" << std::endl;
+    std::cout << "--------------------------------------------" << std::endl;
+
+    std::vector<int> top_k_freq_1 = { 1, 1, 1, 2, 2, 3 };
+
+    std::vector<int> top_k_freq_2 = { 1 };
+
+    std::vector<int> top_k_freq_3 = { 1, 2, 1, 2, 1, 2, 3, 1, 3, 2 };
+
+    std::vector<int> frequency_1 = topKElements(top_k_freq_1, 2);
+
+    std::vector<int> frequency_2 = topKElements(top_k_freq_2, 1);
+
+    std::vector<int> frequency_3 = topKElements(top_k_freq_3, 2);
+
+    // 2
+    std::cout << frequency_1.size() << std::endl;
+
+    int i_5 = 0;
+    for (; i_5 < frequency_1.size(); i_5++) {
+        std::cout << frequency_1[i_5] << std::endl;
+    }
+
+    std::cout << "-------------------------------------------------" << std::endl;
+
+    std::cout << frequency_2.size() << std::endl;
+
+    int i_6 = 0;
+    for (; i_6 < frequency_2.size(); i_6++) {
+        std::cout << frequency_2[i_6] << std::endl;
+    }
+
+    std::cout << "-------------------------------------------------" << std::endl;
+
+    std::cout << frequency_3.size() << std::endl;
+
+    int i_7 = 0;
+    for (; i_7 < frequency_3.size(); i_7++) {
+        std::cout << frequency_3[i_7] << std::endl;
+    }
+
 
 
     // deleted off of the heap to prevent a memory leak
